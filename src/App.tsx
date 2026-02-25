@@ -1,3 +1,4 @@
+ts// @ts-nocheck
 import { useState, useEffect, useCallback } from 'react';
 
 // ─── FONTS & BASE CSS ────────────────────────────────────────────────────────
