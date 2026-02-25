@@ -29,7 +29,7 @@ const INJECT_CSS = `
   --mono:     'JetBrains Mono', monospace;
   --display:  'Syne', sans-serif;
 }
-body { background: var(--bg); color: var(--white); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--white); font-family: var(--display); -webkit-font-smoothing: antialiased; zoom: 1.2; }
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
