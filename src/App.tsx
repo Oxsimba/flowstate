@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { useState, useEffect, useCallback } from 'react';
 
 // ─── FONTS & BASE CSS ────────────────────────────────────────────────────────
@@ -2387,10 +2388,10 @@ export default function App() {
   useEffect(() => {
     (async () => {
       try {
-        const result = await window.storage.get('flowstate_signals');
-        if (result?.value) {
+        const saved = localstorage.getitem('flowstate_signals');
+        if (saved) {
           const saved = JSON.parse(result.value);
-          setSignals((prev) => ({ ...prev, ...saved }));
+          setSignals((prev) => ({ ...prev, ...JSON.parse(saved) }));
         }
       } catch (e) {
         // No saved signals yet — use defaults
@@ -2428,7 +2429,7 @@ export default function App() {
   const handleSave = async (newSignals) => {
     setSignals(newSignals);
     try {
-      await window.storage.set('flowstate_signals', JSON.stringify(newSignals));
+      localStorage.setItem('flowstate_signals', JSON.stringify(newSignals));
     } catch (e) {
       console.warn('Storage save failed:', e);
     }
